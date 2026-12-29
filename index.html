@@ -11,11 +11,11 @@ p{margin:0}.m{color:var(--mute)}.grow{flex:1;min-height:20px}
 button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .cta{width:100%;min-height:56px;border:0;border-radius:28px;background:var(--green);color:#fff;font-weight:600;font-size:17px}.cta:disabled{background:var(--line);color:var(--mute);cursor:default}
 .link{width:100%;min-height:48px;margin-top:6px;border:0;background:none;color:var(--green);font-weight:500}
-.card{background:var(--soft);border-radius:24px;padding:24px;margin-top:28px}.card b{display:block;font-size:26px;margin:6px 0}.card svg{display:block;width:100%;margin:14px 0}
+.card{background:var(--soft);border-radius:24px;padding:24px;margin-top:28px}.card>b{display:block;font-size:26px;margin:6px 0}.card svg{display:block;width:100%;margin:14px 0}
 .track{height:8px;border-radius:4px;background:var(--line);margin-top:8px}.track i{display:block;height:8px;border-radius:4px;background:var(--green)}
 .opt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:58px;padding:12px 20px;margin-bottom:12px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;font-size:17px}
 .opt.ok{background:var(--soft);border:2px solid var(--green);font-weight:600}.opt.no{border:2px solid var(--ink)}.opt span{font-size:14px;font-weight:600}
-.why{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 20px;margin-top:6px}
+.need{display:block;min-height:76px}.need b,.need em{display:block}.need em{font-style:normal;font-size:15px;color:var(--mute)}.slim{padding:16px 20px;margin-top:8px}.chk{min-height:52px;margin-bottom:8px}.chk[aria-pressed=true]{background:var(--soft);border:2px solid var(--green)}.why{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 20px;margin-top:6px}
 .times{display:flex;gap:6px;margin:14px 0 16px}.times button{flex:1;min-height:44px;border-radius:22px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:15px}.times [aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
 ul{list-style:none;margin:0;padding:0}li{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 18px;margin-bottom:7px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font-weight:600}
 li small{width:36px;color:var(--mute);font-size:14px}li em{margin-left:auto;font-style:normal;font-weight:400;font-size:14px;color:var(--mute)}li.flex{background:var(--sun);border-color:var(--sun)}li.flex small,li.flex em{color:var(--ink)}
@@ -23,30 +23,52 @@ li small{width:36px;color:var(--mute);font-size:14px}li em{margin-left:auto;font
 </style></head><body><main id="app"></main>
 <noscript>This prototype needs JavaScript.</noscript>
 <script>
-const Q=[["Two charges are moved twice as far apart. What happens to the force between them?",["It becomes half","It becomes one quarter","It doubles"],1,"Force falls with the square of the distance: 1 ÷ 2² = 1/4."],
+const C={
+"Electrostatics":{sub:"Coulomb’s law in three lines",recap:["Like charges push apart. Unlike charges pull together.","A bigger charge means a bigger force.","More distance means much less force, because it depends on distance squared."],q:[
+["Two charges are moved twice as far apart. What happens to the force between them?",["It becomes half","It becomes one quarter","It doubles"],1,"Force falls with the square of the distance: 1 ÷ 2² = 1/4."],
 ["What is the electric field inside a conductor when its charges are at rest?",["Zero","The same as at the surface","Infinite"],0,"Charges in a conductor move until the field inside becomes zero."],
-["One charge is doubled. What happens to the force between the two charges?",["It stays the same","It doubles","It becomes four times"],1,"Force is proportional to each charge, so doubling one doubles the force."]];
-const PLAN={20:[["Mon","Electrostatics"],["Tue","Current electricity 1"],["Wed"],["Thu","Current electricity 2"],["Fri","Magnetism"],["Sat","Mixed practice"],["Sun"]],
-30:[["Mon","Electrostatics"],["Tue","Current electricity"],["Wed"],["Thu","Magnetism"],["Fri","Ray optics"],["Sat","Mixed practice"],["Sun"]],
-45:[["Mon","Electrostatics"],["Tue","Current electricity"],["Wed"],["Thu","Magnetism"],["Fri","Ray optics"],["Sat","Wave optics"],["Sun"]]};
-const MOVED={20:[["Ray optics","Now in week 2"],["Semiconductors","Now in week 4"],["Wave optics","Now in week 5"]],30:[["Semiconductors","Now in week 3"],["Wave optics","Now in week 4"]],45:[["Semiconductors","Now in week 2"]]};
+["One charge is doubled. What happens to the force between the two charges?",["It stays the same","It doubles","It becomes four times"],1,"Force is proportional to each charge, so doubling one doubles the force."]]},
+"Current electricity":{sub:"Ohm’s law in three lines",recap:["Voltage = current × resistance, at a constant temperature.","In series, the same current flows through every resistor.","In parallel, every branch has the same voltage."],q:[
+["The voltage across a fixed resistor is doubled. What happens to the current?",["It doubles","It becomes half","It stays the same"],0,"With the resistance fixed, current is proportional to voltage."],
+["Two 4 Ω resistors are connected in parallel. What is the total resistance?",["8 Ω","4 Ω","2 Ω"],2,"Two equal resistors in parallel give half of one: 4 ÷ 2 = 2 Ω."],
+["What is the same for all resistors connected in series?",["The voltage","The current","The power"],1,"There is only one path, so the same current flows through each."]]},
+"Ray optics":{sub:"Reflection and refraction in three lines",recap:["In reflection, the two angles are equal.","Light bends towards the normal when it enters a denser medium.","A convex lens brings parallel rays together at its focus."],q:[
+["Light passes from air into glass at an angle. Which way does it bend?",["Towards the normal","Away from the normal","It does not bend"],0,"Glass is optically denser than air, so light slows and bends towards the normal."],
+["A ray hits a mirror 30° from the normal. What is the angle of reflection?",["60°","30°","90°"],1,"The angle of reflection equals the angle of incidence."],
+["When can total internal reflection happen?",["Going from air to water","Going from glass to air","Only at a mirror"],1,"Light must go from a denser to a rarer medium, beyond the critical angle."]]}};
 const ALL=["Electrostatics","Current electricity","Magnetism","Ray optics","Wave optics","Semiconductors"];
-let s={v:"welcome",q:0,pick:null,time:30,back:"welcome"};
+const start=()=>({v:"welcome",need:"resume",topic:"Electrostatics",q:0,pick:null,time:30,covered:[],back:"welcome"});
+let s=start();
+// Builds the week from what is left, then moves the rest to later weeks.
+function plan(){
+const left=ALL.filter(n=>!s.covered.includes(n));
+if(s.need==="test"&&left.includes(s.topic)){left.splice(left.indexOf(s.topic),1);left.unshift(s.topic)}
+const parts=left.flatMap(n=>s.time===20&&n==="Current electricity"?[n+" 1",n+" 2"]:[n]),days=s.time===45?["Mon","Tue","Thu","Fri","Sat"]:["Mon","Tue","Thu","Fri"];
+const by=Object.fromEntries(days.map((d,i)=>[d,parts[i]||"Mixed practice"]));if(!by.Sat)by.Sat="Mixed practice";
+const later=[...new Set(parts.slice(days.length).map(n=>n.replace(/ [12]$/,"")))];
+return{week:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>[d,by[d]]),moved:later.map((n,i)=>[n,"Now in week "+(i+2)])}}
 const app=document.getElementById("app");
 const cta=(l,a,d)=>`<div class="grow"></div><button class="cta" data-go="${a}" ${d?"disabled":""}>${l}</button>`,link=(l,a)=>`<button class="link" data-go="${a}">${l}</button>`;
 const V={
-welcome:()=>`<h1 tabindex="-1">Good to see you</h1><p class="m">Let’s start with just 10 minutes.</p><div class="card"><p class="m">Pick up where you stopped</p><b>Electrostatics</b><svg viewBox="0 0 294 60" aria-hidden="true"><circle cx="64" cy="30" r="28" fill="#0F6B4F"/><circle cx="230" cy="30" r="28" fill="#FFD166"/><path d="M100 30H194" stroke="#12312B" stroke-width="2.5" stroke-dasharray="6 7"/><path d="M54 30h20M64 20v20" stroke="#fff" stroke-width="3"/><path d="M220 30h20" stroke="#12312B" stroke-width="3"/></svg><p><strong>1 short recap, then 3 questions</strong></p><p class="m">About 10 minutes</p></div>${cta("Start 10 minutes","recap")}${link("See my full list","list")}`,
-recap:()=>`<h1 tabindex="-1">Quick recap</h1><p class="m">Coulomb’s law in three lines</p><div class="card"><p><strong>Like charges push apart. Unlike charges pull together.</strong></p><br><p>A bigger charge means a bigger force.</p><br><p>More distance means much less force, because it depends on distance squared.</p></div>${cta("Go to question "+(s.q+1),"quiz")}`,
-quiz:()=>{const[q,o,c,w]=Q[s.q],d=s.pick!==null;return`<p class="m">Question ${s.q+1} of 3</p><div class="track"><i style="width:${(s.q+1)/3*100}%"></i></div><h1 class="q" tabindex="-1">${q}</h1>${o.map((x,i)=>`<button class="opt ${d&&i===c?"ok":d&&i===s.pick?"no":""}" data-pick="${i}" ${d?'aria-disabled="true"':""}>${x}${d&&i===c?"<span>Correct</span>":d&&i===s.pick?"<span>Your answer</span>":""}</button>`).join("")}<div role="status">${d?`<div class="why"><strong>${s.pick===c?"That’s right":"Not quite, and that’s okay"}</strong><p class="m">${w}</p></div>`:""}</div>${cta(s.q<2?"Next question":"See my new week","next",!d)}${link("See the recap again","recap")}`},
-week:()=>`<h1 tabindex="-1">Your new week</h1><p class="m">Built around your exam in 62 days.</p><div class="times" role="group" aria-label="Daily study time">${[20,30,45].map(t=>`<button data-time="${t}" aria-pressed="${t===s.time}">${t} min</button>`).join("")}</div><ul>${PLAN[s.time].map(([d,n])=>`<li class="${n?"":"flex"}"><small>${d}</small>${n||"Flex day"}<em>${n?s.time+" min":"Rest or catch up"}</em></li>`).join("")}</ul>${cta("See what moved","moved")}${link("See my full list","list")}`,
-moved:()=>`<h1 tabindex="-1">Moved to later</h1><p class="m">Nothing has been removed.</p><br><ul class="mv">${MOVED[s.time].map(([n,w])=>`<li>${n}<em>${w}</em></li>`).join("")}</ul><div class="card" style="margin-top:12px"><p><strong>Why this order?</strong></p><p>Chapters that usually carry more exam marks come first.</p></div>${cta("Use this plan","done")}${link("Change daily time","week")}`,
-done:()=>`<h1 tabindex="-1">You’re all set</h1><p class="m">Tomorrow: ${PLAN[s.time][1][1]}, ${s.time} minutes.</p><div class="card"><p><strong>Missed a day?</strong></p><p>Use a flex day. Your plan will still be here.</p></div>${cta("Start again","reset")}`,
+welcome:()=>`<h1 tabindex="-1">Good to see you</h1><p class="m">What do you need today?</p><br>${[["test","I have a test coming up","Start with that chapter"],["doubt","I’m stuck on one topic","Go straight to it"],["resume","Pick up where I stopped","Electrostatics"]].map(([k,a,b])=>`<button class="opt need" data-need="${k}"><b>${a}</b><em>${b}</em></button>`).join("")}<div class="card slim"><p><strong>10 minutes is enough for today.</strong></p><p class="m">Nothing gets removed from your plan.</p></div><div class="grow"></div>${link("See my full list","list")}`,
+topic:()=>`<h1 tabindex="-1">${s.need==="test"?"What’s your test on?":"Where are you stuck?"}</h1><p class="m">This prototype has three sample chapters.</p><br>${Object.keys(C).map(n=>`<button class="opt" data-topic="${n}">${n}</button>`).join("")}<div class="grow"></div>${link("Go back","welcome")}`,
+recap:()=>`<h1 tabindex="-1">Quick recap</h1><p class="m">${C[s.topic].sub}</p><div class="card">${C[s.topic].recap.map((x,i)=>i?`<br><p>${x}</p>`:`<p><strong>${x}</strong></p>`).join("")}</div>${cta("Go to question "+(s.q+1),"quiz")}`,
+quiz:()=>{const[q,o,c,w]=C[s.topic].q[s.q],d=s.pick!==null;return`<p class="m">Question ${s.q+1} of 3</p><div class="track"><i style="width:${(s.q+1)/3*100}%"></i></div><h1 class="q" tabindex="-1">${q}</h1>${o.map((x,i)=>`<button class="opt ${d&&i===c?"ok":d&&i===s.pick?"no":""}" data-pick="${i}" ${d?'aria-disabled="true"':""}>${x}${d&&i===c?"<span>Correct</span>":d&&i===s.pick?"<span>Your answer</span>":""}</button>`).join("")}<div role="status">${d?`<div class="why"><strong>${s.pick===c?"That’s right":"Not quite, and that’s okay"}</strong><p class="m">${w}</p></div>`:""}</div>${cta(s.q<2?"Next question":"Finish","next",!d)}${link("See the recap again","recap")}`},
+finish:()=>`<h1 tabindex="-1">That’s today’s session</h1><p class="m">You finished ${s.topic}: 1 recap and 3 questions.</p><div class="card"><p><strong>Got what you came for?</strong></p><p>You can stop here. Your plan is ready whenever you want it.</p></div>${cta("Plan my week","covered")}${link("I’m done for today","bye")}`,
+bye:()=>`<h1 tabindex="-1">See you next time</h1><p class="m">Your plan is saved, and nothing was removed.</p>${cta("Start again","reset")}`,
+covered:()=>`<h1 tabindex="-1">Studied anything while you were away?</h1><p class="m">From school, coaching or a book. We’ll take it off your week.</p><br>${ALL.map(n=>`<button class="opt chk" data-cover="${n}" aria-pressed="${s.covered.includes(n)}">${n}<span>${s.covered.includes(n)?"Covered":""}</span></button>`).join("")}${cta(s.covered.length?"Update my week":"Nothing yet, show my week","week")}`,
+week:()=>`<h1 tabindex="-1">Your new week</h1><p class="m">Built around your exam in 62 days.</p><div class="times" role="group" aria-label="Daily study time">${[20,30,45].map(t=>`<button data-time="${t}" aria-pressed="${t===s.time}">${t} min</button>`).join("")}</div><ul>${plan().week.map(([d,n])=>`<li class="${n?"":"flex"}"><small>${d}</small>${n||"Flex day"}<em>${n?s.time+" min":"Rest or catch up"}</em></li>`).join("")}</ul>${cta("See what moved","moved")}${link("Change what I’ve covered","covered")}`,
+moved:()=>{const m=plan().moved;return`<h1 tabindex="-1">${m.length?"Moved to later":"Nothing had to move"}</h1><p class="m">Nothing has been removed.</p><br><ul class="mv">${m.map(([n,w])=>`<li>${n}<em>${w}</em></li>`).join("")}${s.covered.map(n=>`<li>${n}<em>Marked as covered</em></li>`).join("")}</ul><div class="card" style="margin-top:12px"><p><strong>Why this order?</strong></p><p>${s.need==="test"&&!s.covered.includes(s.topic)?"Your test chapter comes first, then chapters that usually carry more exam marks.":"Chapters that usually carry more exam marks come first."}</p></div>${cta("Use this plan","done")}${link("Change daily time","week")}`},
+done:()=>`<h1 tabindex="-1">You’re all set</h1><p class="m">Tomorrow: ${plan().week[1][1]}, ${s.time} minutes.</p><div class="card"><p><strong>Missed a day?</strong></p><p>Use a flex day. Your plan will still be here.</p></div>${cta("Start again","reset")}`,
 list:()=>`<h1 tabindex="-1">Your full list</h1><p class="m">Everything is still here.</p><br><ul>${ALL.map(n=>`<li>${n}</li>`).join("")}</ul>${cta("Go back","back")}`};
 function draw(focus=true){app.innerHTML=V[s.v]();if(focus){app.querySelector("h1").focus({preventScroll:true});scrollTo(0,0)}}
-app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const{go,pick,time}=b.dataset;
+app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const{go,pick,time,need,topic,cover}=b.dataset;
 if(pick!==undefined){if(s.pick===null){s.pick=+pick;draw(false);app.querySelector(".cta").focus({preventScroll:true})}return}
+if(need){s.need=need;s.topic="Electrostatics";s.q=0;s.pick=null;s.v=need==="resume"?"recap":"topic";return draw()}
+if(topic){s.topic=topic;s.q=0;s.pick=null;s.v="recap";return draw()}
+if(cover){s.covered=s.covered.includes(cover)?s.covered.filter(n=>n!==cover):[...s.covered,cover];draw(false);app.querySelector(`[data-cover="${cover}"]`).focus({preventScroll:true});return}
 if(time){s.time=+time;draw(false);app.querySelector(`[data-time="${time}"]`).focus();return}
-if(go==="next"){s.pick=null;if(s.q<2)s.q++;else s.v="week"}else if(go==="reset")s={v:"welcome",q:0,pick:null,time:30,back:"welcome"};
+if(go==="next"){s.pick=null;if(s.q<2)s.q++;else s.v="finish"}else if(go==="reset")s=start();
 else if(go==="back")s.v=s.back;else{if(go==="list")s.back=s.v;s.v=go}draw()});
 draw(false);
 </script></body></html>

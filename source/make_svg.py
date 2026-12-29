@@ -10,12 +10,12 @@ def cta(a,b): return g('Primary button',r(24,712,342,56,GREEN,28),t(195,746,a,17
 def bar(): return g('Status bar',t(24,34,'9:41',15,600),r(338,22,28,14,'none',4,INK),r(341,25,18,8,INK,2))
 def base(n,*b): return g(n,r(0,0,390,844,BG,36,LINE),bar(),*b)
 def screens():
-    s1=base('1 Welcome back',
-      g('Greeting',t(24,132,'Good to see you',34,700),t(24,166,'Let’s start with just 10 minutes.',18,400,MUTE)),
-      g('Lesson card',r(24,208,342,286,SOFT,24),t(48,248,'Pick up where you stopped',15,500,MUTE),t(48,290,'Electrostatics',28,700),
-        g('Charges',f'<circle cx="112" cy="366" r="28" fill="{GREEN}"/><circle cx="278" cy="366" r="28" fill="{SUN}"/><path d="M148 366H242" stroke="{INK}" stroke-width="2.5" stroke-dasharray="6 7"/>',t(112,375,'+',28,600,'#FFFFFF','middle'),t(278,374,'−',28,600,INK,'middle')),
-        t(48,440,'1 short recap, then 3 questions',16,600),t(48,466,'About 10 minutes',15,400,MUTE)),
-      cta('Start 10 minutes','See my full list'))
+    def need(y,a,b): return g('Need '+a,r(24,y,342,82,'#FFFFFF',16,LINE),t(44,y+35,a,17,700),t(44,y+61,b,15,400,MUTE))
+    s1=base('1 Ask what they need',
+      g('Greeting',t(24,132,'Good to see you',34,700),t(24,166,'What do you need today?',18,400,MUTE)),
+      need(196,'I have a test coming up','Start with that chapter'),need(290,'I’m stuck on one topic','Go straight to it'),need(384,'Pick up where I stopped','Electrostatics'),
+      g('Reassurance',r(24,490,342,88,SOFT,20),t(44,526,'10 minutes is enough for today.',16,600),t(44,554,'Nothing gets removed from your plan.',15,400,MUTE)),
+      g('Secondary link',t(195,804,'See my full list',16,500,GREEN,'middle')))
     def opt(y,l,on=False):
         return g('Answer '+l,r(24,y,342,60,SOFT if on else '#FFFFFF',16,GREEN if on else LINE,2 if on else 1.5),t(44,y+37,l,17,600 if on else 400),t(346,y+37,'Correct',15,600,GREEN,'end') if on else '')
     s2=base('2 One quick session',
@@ -24,22 +24,26 @@ def screens():
       opt(262,'It becomes half'),opt(334,'It becomes one quarter',True),opt(406,'It doubles'),
       g('Explanation',r(24,494,342,104,'#FFFFFF',16,LINE),t(44,528,'Why?',16,700),t(44,554,'Force falls with the square of the',15,400,MUTE),t(44,576,'distance: 1 ÷ 2² = 1/4.',15,400,MUTE)),
       cta('Next question','See the recap again'))
-    days=[('Mon','Electrostatics'),('Tue','Current electricity'),('Wed',None),('Thu','Magnetism'),('Fri','Ray optics'),('Sat','Mixed practice'),('Sun',None)]
+    days=[('Mon','Electrostatics'),('Tue','Current electricity'),('Wed',None),('Thu','Ray optics'),('Fri','Wave optics'),('Sat','Mixed practice'),('Sun',None)]
     rows=''
     for i,(d,n) in enumerate(days):
         y=222+i*62
         rows+=g('Day '+d,r(24,y,342,54,'#FFFFFF' if n else SUN,14,LINE if n else None),t(44,y+33,d,15,600,MUTE if n else INK),t(98,y+33,n or 'Flex day',17,600),t(346,y+33,'30 min' if n else 'Rest or catch up',14,400,MUTE if n else INK,'end'))
-    s3=base('3 A new week',g('Heading',t(24,108,'Your new week',32,700),t(24,138,'Built around your exam in 62 days.',16,400,MUTE)),
+    def cov(y,n,on=False): return g('Chapter '+n,r(24,y,342,54,SOFT if on else '#FFFFFF',16,GREEN if on else LINE,2 if on else 1.5),t(44,y+34,n,17,600 if on else 400),t(346,y+34,'Covered',14,600,GREEN,'end') if on else '')
+    s3=base('3 Credit for offline study',g('Heading',t(24,108,'Studied anything',30,700),t(24,144,'while you were away?',30,700),t(24,176,'From school, coaching or a book.',16,400,MUTE)),
+      *[cov(204+i*64,n,n=='Magnetism') for i,n in enumerate(['Electrostatics','Current electricity','Magnetism','Ray optics','Wave optics','Semiconductors'])],
+      g('Primary button',r(24,712,342,56,GREEN,28),t(195,746,'Update my week',17,600,'#FFFFFF','middle')))
+    s4=base('4 A new week',g('Heading',t(24,108,'Your new week',32,700),t(24,138,'Built around your exam in 62 days.',16,400,MUTE)),
       g('Daily time',*[r(24+i*116,158,110,44,GREEN if i==1 else '#FFFFFF',22,None if i==1 else LINE)+t(79+i*116,186,v,15,600,'#FFFFFF' if i==1 else INK,'middle') for i,v in enumerate(['20 min','30 min','45 min'])]),rows,
-      g('Primary button',r(24,712,342,56,GREEN,28),t(195,746,'See what moved',17,600,'#FFFFFF','middle')),g('Secondary link',t(195,804,'See my full list',16,500,GREEN,'middle')))
+      g('Primary button',r(24,712,342,56,GREEN,28),t(195,746,'See what moved',17,600,'#FFFFFF','middle')),g('Secondary link',t(195,804,'Change what I’ve covered',16,500,GREEN,'middle')))
     def mv(y,n,w): return g('Moved '+n,r(24,y,342,76,'#FFFFFF',16,LINE),t(44,y+33,n,18,600),t(44,y+57,w,15,400,MUTE))
-    s4=base('4 A clear trade-off',g('Heading',t(24,108,'Moved to later',32,700),t(24,138,'Nothing has been removed.',16,400,MUTE)),
-      mv(176,'Semiconductors','Now in week 3'),mv(264,'Wave optics','Now in week 4'),
+    s5=base('5 A clear trade-off',g('Heading',t(24,108,'Moved to later',32,700),t(24,138,'Nothing has been removed.',16,400,MUTE)),
+      mv(176,'Semiconductors','Now in week 2'),mv(264,'Magnetism','Marked as covered'),
       g('Reason',r(24,372,342,116,SOFT,20),t(44,408,'Why this order?',17,700),t(44,436,'Chapters that usually carry more',16),t(44,460,'exam marks come first.',16)),
-      cta('Use this plan','Keep my full list'))
-    return [s1,s2,s3,s4]
-def sheet(cols=4):
-    s=screens();gap=60;rows=-(-4//cols);W=cols*390+(cols-1)*gap+80;H=rows*844+(rows-1)*gap+80
+      cta('Use this plan','Change daily time'))
+    return [s1,s2,s3,s4,s5]
+def sheet(cols=5):
+    s=screens();gap=60;rows=-(-len(s)//cols);W=cols*390+(cols-1)*gap+80;H=rows*844+(rows-1)*gap+80
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'+''.join(f'<g id="Frame {i+1}" transform="translate({40+(i%cols)*(390+gap)} {40+(i//cols)*(844+gap)})">{x}</g>' for i,x in enumerate(s))+'</svg>'
 if __name__=='__main__':
     open('Restart_Screens_for_Figma.svg','w').write(sheet())
